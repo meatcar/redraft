@@ -1,5 +1,11 @@
 # Lighter context search
 
+This engine comparison describes the [pushed prototype](https://github.com/meatcar/redraft/commit/e0f7d618298bb0b3068f97db1a2027eab74ed9a6),
+not an unbounded-memory guarantee. Its batched reads did not bound the total index, and its
+per-file cap silently excluded oversized files. The subsequent [folder-memory audit](context-memory.md)
+documents admission budgets, fail-closed behavior, disclosures, paged model reads, and actual
+incremental OPFS browser measurements. The historical results below remain unchanged.
+
 ## Recommendation
 
 Use **MiniSearch 7.2.0**. It is the smallest tested maintained library that fits Redraft's
