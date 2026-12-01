@@ -8,7 +8,7 @@ import {
   type SuggestRequest,
   type SuggestResponse,
 } from "./api";
-import type { ContextHit, ContextIndex } from "./context";
+import { CONTEXT_LIMITS, type ContextHit, type ContextIndex } from "./context";
 
 const MAX_READ_CHARS = 8000;
 const MAX_AROUND_CHARS = 6000;
@@ -106,8 +106,7 @@ function preserveEdges(original: string, replacement: string): string {
 function contextTools(context: ContextReader, consulted: Set<string>) {
   return {
     search_context: tool({
-      description:
-        "Full-text search (BM25, matches any word by prefix) over the user's context folder. Returns matching sections with their file paths. Use distinctive keywords; try synonyms if results are weak.",
+      description: `Search the fully indexed eligible context files (BM25). Returns at most six sections, each at most 1,500 characters, not the whole folder. Accepts at most ${CONTEXT_LIMITS.queryTerms} distinct query words; excess words reject the query, not silently disappear. OR matching, prefixes from four characters. Use distinctive keywords or try synonyms.`,
       inputSchema: z.object({ query: z.string().describe("Keywords, names, or phrases.") }),
       execute: async ({ query }) => {
         const hits = await context.search(query);
@@ -116,14 +115,21 @@ function contextTools(context: ContextReader, consulted: Set<string>) {
       },
     }),
     read_context_file: tool({
-      description: "Read a whole file from the context folder by the path returned from search.",
-      inputSchema: z.object({ path: z.string() }),
-      execute: async ({ path }) => {
-        const text = await context.read(path).catch((error: Error) => `Error: ${error.message}`);
+      description:
+        "Read up to 8,000 characters of a context file. Start at offset 0; request the reported next offset to read later ranges. Index coverage is complete, but each response and the model's step budget are bounded.",
+      inputSchema: z.object({
+        path: z.string(),
+        offset: z.number().int().nonnegative().default(0),
+      }),
+      execute: async ({ path, offset }) => {
+        const text = await context.read(path).catch((error: Error) => error);
+        if (text instanceof Error) return `Error: ${text.message}`;
         consulted.add(path);
-        return text.length > MAX_READ_CHARS
-          ? `${text.slice(0, MAX_READ_CHARS)}\n…(truncated)`
-          : text;
+        const end = Math.min(offset + MAX_READ_CHARS, text.length);
+        const range = ` ${text.slice(offset, end)}`.slice(1);
+        return end < text.length
+          ? `${range}\n…(truncated; next offset=${end}; total characters=${text.length})`
+          : `${range}\n(end of file; total characters=${text.length})`;
       },
     }),
   };

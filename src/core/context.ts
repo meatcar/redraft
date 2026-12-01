@@ -1,59 +1,86 @@
-import type { Database } from "@sqlite.org/sqlite-wasm";
-import { z } from "zod";
+import MiniSearch from "minisearch";
 
-import { isIgnoredPath, type FileSource, type SourceFile } from "./files";
-import { openMemoryDatabase } from "./sqlite";
+import {
+  ContextWorkLimitError,
+  contextWorkBudget,
+  FOLDER_LIMITS,
+  isIgnoredPath,
+  type ContextWorkBudget,
+  type FileSource,
+  type SourceFile,
+} from "./files";
 
 const TEXT_FILE = /\.(md|mdx|markdown|txt|rst|org|adoc)$/i;
-const MAX_FILE_BYTES = 1_000_000;
-const READ_BATCH = 64;
-const MAX_QUERY_TERMS = 32;
+export const CONTEXT_LIMITS = {
+  fileBytes: 1_000_000,
+  sourceBytes: 24 * 1024 * 1024,
+  chunks: 40_000,
+  terms: 100_000,
+  postings: 2_200_000,
+  indexChars: 32 * 1024 * 1024,
+  queryTerms: 16,
+} as const;
 const MIN_PREFIX_CHARS = 4;
 
 export type Chunk = { heading: string; start: number; end: number };
 export type ContextHit = { path: string; heading: string; text: string; score: number };
-export type ContextStatus = { name: string; files: number; chunks: number };
+export type ContextStatus = {
+  name: string;
+  files: number;
+  chunks: number;
+  bytes: number;
+  excludedFiles: number;
+  ignoredDirectories: number;
+  error: string | null;
+  syncing: boolean;
+};
 
-const fileRow = z.object({ id: z.number(), path: z.string(), mtime: z.number(), size: z.number() });
-const hitRow = fileRow.extend({
-  heading: z.string(),
-  start: z.number(),
-  end: z.number(),
-  score: z.number(),
-});
-const countsRow = z.object({ files: z.number(), chunks: z.number() });
-type FileRow = z.infer<typeof fileRow>;
-type HitRow = z.infer<typeof hitRow>;
+type IndexedFile = {
+  mtime: number;
+  size: number;
+  chunks: number[];
+  postings: number;
+  indexChars: number;
+  terms: Set<string>;
+};
+type IndexedChunk = Chunk & { path: string };
+type SearchDocument = { id: number; heading: string; body: string; path: string };
 
 export function chunkMarkdown(source: string, maxChars = 1500): Chunk[] {
-  const sections: Chunk[] = [];
+  return [...chunksOf(source, maxChars)];
+}
+
+function* sectionsOf(source: string): Generator<Chunk> {
   const trail: string[] = [];
   let heading = "";
   let start = 0;
   let pos = 0;
   let inFence = false;
 
-  const flush = (end: number) => {
+  function* flush(end: number): Generator<Chunk> {
     const range = trimRange(source, start, end);
-    if (range) sections.push({ heading, ...range });
-  };
+    if (range) yield { heading, ...range };
+  }
 
   for (const line of source.split("\n")) {
     if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
     const match = inFence ? null : /^(#{1,6})\s+(.*)$/.exec(line);
     if (match?.[1] && match[2] !== undefined) {
-      flush(pos);
+      yield* flush(pos);
       start = pos;
       const depth = match[1].length;
       trail.length = depth;
       trail[depth - 1] = match[2].trim();
-      heading = trail.filter(Boolean).join(" > ");
+      // NOTE: detach slices; V8 substrings can retain complete file bodies.
+      heading = ` ${trail.filter(Boolean).join(" > ")}`.slice(1);
     }
     pos += line.length + 1;
   }
-  flush(source.length);
+  yield* flush(source.length);
+}
 
-  return sections.flatMap((section) => splitSection(source, section, maxChars));
+function* chunksOf(source: string, maxChars: number): Generator<Chunk> {
+  for (const section of sectionsOf(source)) yield* splitSection(source, section, maxChars);
 }
 
 function trimRange(source: string, start: number, end: number) {
@@ -62,52 +89,50 @@ function trimRange(source: string, start: number, end: number) {
   return start < end ? { start, end } : null;
 }
 
-function splitSection(source: string, section: Chunk, maxChars: number): Chunk[] {
-  if (section.end - section.start <= maxChars) return [section];
-  const pieces: { start: number; end: number }[] = [];
+function* splitSection(source: string, section: Chunk, maxChars: number): Generator<Chunk> {
+  if (section.end - section.start <= maxChars) {
+    yield section;
+    return;
+  }
+  let last: Chunk | undefined;
   const body = source.slice(section.start, section.end);
   let paragraphStart = 0;
-  for (const separator of [...body.matchAll(/\n{2,}/g), { index: body.length, 0: "" }]) {
+  for (const separator of body.matchAll(/\n{2,}|$/g)) {
     for (let at = paragraphStart; at < separator.index; at += maxChars) {
-      const end = Math.min(at + maxChars, separator.index);
-      pieces.push({ start: section.start + at, end: section.start + end });
+      const start = section.start + at;
+      const end = section.start + Math.min(at + maxChars, separator.index);
+      if (last && end - last.start <= maxChars) last.end = end;
+      else {
+        if (last) yield last;
+        last = { heading: section.heading, start, end };
+      }
     }
     paragraphStart = separator.index + separator[0].length;
   }
-
-  const chunks: Chunk[] = [];
-  for (const piece of pieces) {
-    const last = chunks.at(-1);
-    if (last && piece.end - last.start <= maxChars) last.end = piece.end;
-    else chunks.push({ heading: section.heading, ...piece });
-  }
-  return chunks;
+  if (last) yield last;
 }
 
-/** Turns free text into an FTS5 query: any word, by prefix, ranked by BM25. */
-function toMatchQuery(text: string): string | null {
-  const words = new Set(text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []);
-  const terms = [...words]
-    .slice(0, MAX_QUERY_TERMS)
-    .map((w) => (w.length >= MIN_PREFIX_CHARS ? `"${w}"*` : `"${w}"`));
-  return terms.length > 0 ? terms.join(" OR ") : null;
+const words = (text: string) =>
+  text
+    .normalize("NFC")
+    .toLowerCase()
+    .match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu)
+    ?.map((term) => ` ${term}`.slice(1)) ?? [];
+
+const normalizeTerm = (term: string) =>
+  term
+    .normalize("NFD")
+    .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
+    .normalize("NFC");
+
+const isIndexable = (file: SourceFile) => TEXT_FILE.test(file.path) && !isIgnoredPath(file.path);
+
+function checkBudget(label: string, actual: number, limit: number) {
+  if (actual > limit)
+    throw new Error(
+      `${label}: ${actual.toLocaleString("en-US")} exceeds ${limit.toLocaleString("en-US")}`,
+    );
 }
-
-const SCHEMA = [
-  `CREATE TABLE files (
-     id INTEGER PRIMARY KEY, path TEXT NOT NULL UNIQUE,
-     mtime REAL NOT NULL, size INTEGER NOT NULL)`,
-  `CREATE TABLE chunks (
-     id INTEGER PRIMARY KEY, file_id INTEGER NOT NULL REFERENCES files ON DELETE CASCADE,
-     heading TEXT NOT NULL, start INTEGER NOT NULL, "end" INTEGER NOT NULL)`,
-  "CREATE INDEX chunks_file ON chunks (file_id)",
-  // NOTE: contentless; stores terms and positions only. Snippets are read from the folder.
-  `CREATE VIRTUAL TABLE chunks_fts USING fts5(heading, body, path,
-     content='', contentless_delete=1, tokenize='unicode61 remove_diacritics 2')`,
-];
-
-const isIndexable = (file: SourceFile) =>
-  TEXT_FILE.test(file.path) && !isIgnoredPath(file.path) && file.size <= MAX_FILE_BYTES;
 
 /**
  * Full-text index over one picked folder, held in memory.
@@ -115,60 +140,140 @@ const isIndexable = (file: SourceFile) =>
  */
 export class ContextIndex {
   private files = new Map<string, SourceFile>();
-  private syncing: Promise<void> = Promise.resolve();
+  private indexed = new Map<string, IndexedFile>();
+  private chunks = new Map<number, IndexedChunk>();
+  private termFiles = new Map<string, number>();
+  private postings = 0;
+  private indexChars = 0;
+  private bytes = 0;
+  private excludedFiles = 0;
+  private listedFiles: number | null = null;
+  private closed = false;
+  private error: Error | null = null;
+  private nextId = 1;
+  private searchIndex = new MiniSearch<SearchDocument>({
+    fields: ["heading", "body", "path"],
+    autoVacuum: false,
+    tokenize: words,
+    processTerm: normalizeTerm,
+    searchOptions: {
+      boost: { heading: 2, body: 1, path: 1.5 },
+      combineWith: "OR",
+      prefix: (term) => term.length >= MIN_PREFIX_CHARS,
+      fuzzy: false,
+    },
+  });
+  private syncing: Promise<void> | null = null;
+  private invalidating: Promise<never> | null = null;
+  private generation = 0;
+  private readonly workBudget: ContextWorkBudget;
 
-  private constructor(
-    private readonly source: FileSource,
-    private readonly db: Database,
-  ) {}
+  private constructor(private readonly source: FileSource) {
+    this.workBudget = source.workBudget ?? contextWorkBudget;
+  }
 
   static async open(source: FileSource): Promise<ContextIndex> {
-    const db = await openMemoryDatabase();
-    db.exec("PRAGMA foreign_keys = ON");
-    for (const sql of SCHEMA) db.exec(sql);
-    const index = new ContextIndex(source, db);
+    const index = new ContextIndex(source);
     await index.sync();
     return index;
   }
 
   get status(): ContextStatus {
-    const row = countsRow.parse(
-      this.db.selectObject(
-        "SELECT (SELECT count(*) FROM files) AS files, (SELECT count(*) FROM chunks) AS chunks",
-      ),
-    );
-    return { name: this.source.name, ...row };
+    return {
+      name: this.source.name,
+      files: this.indexed.size,
+      chunks: this.chunks.size,
+      bytes: this.bytes,
+      excludedFiles: this.excludedFiles,
+      ignoredDirectories: this.source.ignoredDirectories ?? 0,
+      error: this.error?.message ?? null,
+      syncing: this.syncing !== null,
+    };
   }
 
-  /** Re-lists the folder and reindexes changed files; concurrent calls queue. */
+  /** Re-lists the folder and reindexes changed files; concurrent calls share one sync. */
   sync(): Promise<void> {
-    this.syncing = this.syncing.catch(() => {}).then(() => this.syncNow());
+    this.syncing ??= Promise.resolve(this.invalidating)
+      .catch(() => {})
+      .then(async () => {
+        const generation = this.generation;
+        await this.syncNow(generation);
+        this.assertCurrent(generation);
+        this.error = null;
+      })
+      .catch((error: unknown) => this.fail(error))
+      .finally(() => {
+        this.syncing = null;
+      });
     return this.syncing;
   }
 
-  async search(query: string, limit = 6): Promise<ContextHit[]> {
-    const match = toMatchQuery(query);
-    if (!match) return [];
-    const rows = z.array(hitRow).parse(
-      this.db.selectObjects(
-        // NOTE: MATERIALIZED forces FTS first; otherwise the planner scans every chunk.
-        `WITH matches AS MATERIALIZED (
-         SELECT rowid, bm25(chunks_fts, 2.0, 1.0, 1.5) AS score
-         FROM chunks_fts WHERE chunks_fts MATCH ?)
-       SELECT f.id, f.path, f.mtime, f.size, c.heading, c.start, c."end", matches.score
-       FROM matches
-       JOIN chunks c ON c.id = matches.rowid
-       JOIN files f ON f.id = c.file_id
-       ORDER BY matches.score LIMIT ?`,
-        [match, limit],
-      ),
+  private fail(error: unknown): Promise<never> {
+    if (this.invalidating) return this.invalidating;
+    if (error === this.error) return Promise.reject(error);
+    const reason = (error instanceof Error ? error.message : String(error)).replace(/\.$/, "");
+    this.error = new Error(
+      `Context unavailable: ${reason}.${this.listedFiles === null ? "" : ` Rejected all ${this.listedFiles.toLocaleString("en-US")} eligible files.`} No partial index is used.${error instanceof ContextWorkLimitError ? "" : " Split the files or choose a smaller folder, then retry."}`,
     );
+    this.generation++;
+    this.invalidating = this.clear()
+      .then(() => {
+        throw this.error!;
+      })
+      .finally(() => {
+        this.invalidating = null;
+      });
+    return this.invalidating;
+  }
+
+  private assertCurrent(generation: number) {
+    if (this.closed || generation !== this.generation)
+      throw (
+        this.error ??
+        new Error(this.closed ? "Context folder forgotten" : "Context folder changed; retry")
+      );
+  }
+
+  async close(): Promise<void> {
+    this.closed = true;
+    await this.syncing?.catch(() => {});
+    await this.clear();
+    this.error = new Error("Context folder forgotten. Pick a folder to use context again.");
+  }
+
+  private async clear() {
+    this.searchIndex.removeAll();
+    await this.searchIndex.vacuum();
+    this.files.clear();
+    this.indexed.clear();
+    this.chunks.clear();
+    this.termFiles.clear();
+    this.postings = this.indexChars = this.bytes = 0;
+    this.nextId = 1;
+  }
+
+  async search(query: string, limit = 6): Promise<ContextHit[]> {
+    await this.syncing;
+    if (this.error) throw this.error;
+    if (this.closed) throw new Error("Context folder forgotten");
+    const generation = this.generation;
+    const terms = [...new Set(words(query))];
+    if (terms.length > CONTEXT_LIMITS.queryTerms)
+      throw new Error(
+        `Context search accepts at most ${CONTEXT_LIMITS.queryTerms} distinct query words. Shorten the query and retry; the complete index remains available.`,
+      );
+    const match = terms.join(" ");
+    if (!match) return [];
+    const rows = this.searchIndex
+      .search(match)
+      .slice(0, limit)
+      .map(({ id, score }) => Object.assign({ score }, this.chunks.get(Number(id))!));
 
     const sources = new Map<string, Promise<string | null>>();
-    const sourceOf = (row: HitRow) => {
+    const sourceOf = (row: IndexedChunk) => {
       let source = sources.get(row.path);
       if (!source) {
-        source = this.readUnchanged(row);
+        source = this.readUnchanged(row.path);
         sources.set(row.path, source);
       }
       return source;
@@ -177,90 +282,157 @@ export class ContextIndex {
       rows.map(async (row) => {
         const source = await sourceOf(row);
         if (source === null) return [];
-        const text = source.slice(row.start, row.end);
-        return [{ path: row.path, heading: row.heading, text, score: -row.score }];
+        const text = ` ${source.slice(row.start, row.end)}`.slice(1);
+        return [{ path: row.path, heading: row.heading, text, score: row.score }];
       }),
     );
+    this.assertCurrent(generation);
     return hits.flat();
   }
 
   async read(path: string): Promise<string> {
-    const file = this.files.get(path);
-    if (!file) throw new Error(`${path} is not in the context folder`);
-    return (await file.open()).text();
+    await this.syncing;
+    if (this.error) throw this.error;
+    if (this.closed) throw new Error("Context folder forgotten");
+    if (!this.files.has(path)) throw new Error(`${path} is not in the context folder`);
+    const generation = this.generation;
+    const text = await this.readUnchanged(path);
+    this.assertCurrent(generation);
+    if (text === null) throw new Error(`${path} changed; sync the context folder and retry`);
+    return text;
   }
 
   /** Returns the file text only if it still matches the indexed version, so offsets stay valid. */
-  private async readUnchanged(row: FileRow) {
-    const current = await this.files
-      .get(row.path)
-      ?.open()
-      .catch(() => null);
-    if (!current || current.lastModified !== row.mtime || current.size !== row.size) return null;
-    return current.text();
+  private async readUnchanged(path: string) {
+    const generation = this.generation;
+    const row = this.indexed.get(path)!;
+    try {
+      this.workBudget.open(path);
+      const current = await this.files.get(path)!.open();
+      this.assertCurrent(generation);
+      if (current.lastModified !== row.mtime || current.size !== row.size) return null;
+      const text = await this.workBudget.read(current);
+      this.assertCurrent(generation);
+      return text;
+    } catch (error) {
+      this.assertCurrent(generation);
+      return this.fail(error);
+    }
   }
 
-  private async syncNow() {
-    const listed = (await this.source.list()).filter(isIndexable);
-    const rows = z
-      .array(fileRow)
-      .parse(this.db.selectObjects("SELECT id, path, mtime, size FROM files"));
-    const known = new Map(rows.map((row) => [row.path, row]));
+  private async list() {
+    if (this.closed) throw new Error("Context folder forgotten");
+    this.listedFiles = null;
+    const all = await this.source.list();
+    if (this.closed) throw new Error("Context folder forgotten");
+    checkBudget("Folder files", all.length, FOLDER_LIMITS.entries);
+    const listed = all.filter(isIndexable);
+    this.listedFiles = listed.length;
+    this.excludedFiles = all.length - listed.length;
+    const oversized = listed.filter((file) => file.size > CONTEXT_LIMITS.fileBytes);
+    if (oversized.length)
+      throw new Error(
+        `${oversized.length} file(s) exceed 1,000,000 bytes each (${oversized
+          .slice(0, 3)
+          .map((f) => f.path)
+          .join(", ")})`,
+      );
+    const bytes = listed.reduce((sum, file) => sum + file.size, 0);
+    checkBudget("Source bytes", bytes, CONTEXT_LIMITS.sourceBytes);
+    return { listed, bytes };
+  }
+
+  private async syncNow(generation: number) {
+    const { listed, bytes } = await this.list();
+    this.assertCurrent(generation);
     const present = new Set(listed.map((f) => f.path));
-    const removed = [...known.values()].filter((row) => !present.has(row.path));
     const changed = listed.filter((f) => {
-      const row = known.get(f.path);
+      const row = this.indexed.get(f.path);
       return !row || row.mtime !== f.lastModified || row.size !== f.size;
     });
+    const changedPaths = new Set(changed.map((file) => file.path));
 
-    this.db.transaction(() => {
-      for (const row of removed) this.forget(row.id);
-    });
-    for (let start = 0; start < changed.length; start += READ_BATCH) {
-      const batch = changed.slice(start, start + READ_BATCH);
-      // NOTE: bounded batches cap open file reads on large folders.
+    for (const path of this.indexed.keys()) {
+      if (!present.has(path) || changedPaths.has(path)) this.forget(path);
+    }
+    // NOTE: reclaim old postings before admitting replacements, including sub-threshold edits.
+    if (this.searchIndex.dirtCount)
+      await this.searchIndex.vacuum({ batchSize: 1000, batchWait: 1 });
+    for (const file of changed) {
+      this.workBudget.open(file.path);
       // oxlint-disable-next-line no-await-in-loop
-      const contents = await Promise.all(batch.map(async (f) => (await f.open()).text()));
-      this.db.transaction(() => {
-        batch.forEach((file, i) => this.index(file, contents[i] ?? "", known.get(file.path)));
-      });
+      const current = await file.open();
+      if (current.size !== file.size || current.lastModified !== file.lastModified)
+        throw new Error(`${file.path} changed while indexing; retry`);
+      // oxlint-disable-next-line no-await-in-loop
+      const text = await this.workBudget.read(current);
+      this.assertCurrent(generation);
+      this.index(file, text);
     }
     this.files = new Map(listed.map((f) => [f.path, f]));
+    this.bytes = bytes;
   }
 
-  private forget(fileId: number) {
-    this.db.exec(
-      "DELETE FROM chunks_fts WHERE rowid IN (SELECT id FROM chunks WHERE file_id = ?)",
-      {
-        bind: [fileId],
-      },
-    );
-    this.db.exec("DELETE FROM files WHERE id = ?", { bind: [fileId] });
-  }
-
-  private index(file: SourceFile, source: string, previous: FileRow | undefined) {
-    if (previous) this.forget(previous.id);
-    const fileId = this.db.selectValue(
-      "INSERT INTO files (path, mtime, size) VALUES (?, ?, ?) RETURNING id",
-      [file.path, file.lastModified, file.size],
-    );
-    const insertChunk = this.db.prepare(
-      `INSERT INTO chunks (file_id, heading, start, "end") VALUES (?, ?, ?, ?) RETURNING id`,
-    );
-    const insertTerms = this.db.prepare(
-      "INSERT INTO chunks_fts (rowid, heading, body, path) VALUES (?, ?, ?, ?)",
-    );
-    try {
-      for (const chunk of chunkMarkdown(source)) {
-        insertChunk.bind([fileId ?? null, chunk.heading, chunk.start, chunk.end]).step();
-        const chunkId = insertChunk.get(0);
-        insertChunk.reset();
-        const body = source.slice(chunk.start, chunk.end);
-        insertTerms.bind([chunkId, chunk.heading, body, file.path]).stepReset();
-      }
-    } finally {
-      insertChunk.finalize();
-      insertTerms.finalize();
+  private forget(path: string) {
+    const file = this.indexed.get(path)!;
+    for (const id of file.chunks) {
+      this.searchIndex.discard(id);
+      this.chunks.delete(id);
     }
+    this.postings -= file.postings;
+    this.indexChars -= file.indexChars;
+    for (const term of file.terms) {
+      const remaining = this.termFiles.get(term)! - 1;
+      if (remaining) this.termFiles.set(term, remaining);
+      else this.termFiles.delete(term);
+    }
+    this.indexed.delete(path);
+  }
+
+  private index(file: SourceFile, source: string) {
+    const chunks: number[] = [];
+    const terms = new Set<string>();
+    let postings = 0;
+    let indexChars = 0;
+    for (const chunk of chunksOf(source, 1500)) {
+      checkBudget("Sections", this.chunks.size + 1, CONTEXT_LIMITS.chunks);
+      const body = source.slice(chunk.start, chunk.end);
+      const chars = chunk.heading.length + body.length + file.path.length;
+      checkBudget("Expanded index characters", this.indexChars + chars, CONTEXT_LIMITS.indexChars);
+      let count = 0;
+      for (const field of [chunk.heading, body, file.path]) {
+        const unique = new Set(words(field));
+        count += unique.size;
+        for (const raw of unique) {
+          const term = normalizeTerm(raw);
+          if (terms.has(term)) continue;
+          terms.add(term);
+          this.termFiles.set(term, (this.termFiles.get(term) ?? 0) + 1);
+          checkBudget("Index vocabulary", this.termFiles.size, CONTEXT_LIMITS.terms);
+        }
+      }
+      checkBudget("Term postings", this.postings + count, CONTEXT_LIMITS.postings);
+      const id = this.nextId++;
+      this.searchIndex.add({
+        id,
+        heading: chunk.heading,
+        body,
+        path: file.path,
+      });
+      this.postings += count;
+      postings += count;
+      this.indexChars += chars;
+      indexChars += chars;
+      this.chunks.set(id, { ...chunk, path: file.path });
+      chunks.push(id);
+    }
+    this.indexed.set(file.path, {
+      mtime: file.lastModified,
+      size: file.size,
+      chunks,
+      postings,
+      indexChars,
+      terms,
+    });
   }
 }

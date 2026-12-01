@@ -1,0 +1,2655 @@
+{
+  "schemaVersion": 2,
+  "repository": "meatcar/redraft",
+  "baseline": "e0f7d618298bb0b3068f97db1a2027eab74ed9a6",
+  "branch": "fix/context-memory-budget",
+  "created": "2026-10-18T19:40:10.682Z",
+  "limits": {
+    "fileBytes": 1000000,
+    "sourceBytes": 25165824,
+    "chunks": 40000,
+    "terms": 100000,
+    "postings": 2200000,
+    "indexChars": 33554432,
+    "queryTerms": 16,
+    "entries": 6000,
+    "pathChars": 2048,
+    "totalPathChars": 600000,
+    "filesystemCredits": 100000,
+    "readBytes": 134217728
+  },
+  "corpus": {
+    "files": 3760,
+    "bytes": 20530560,
+    "sha256": "2c00672f19a62480570362db281a2716f2ff7dec84aade1e75865b6072cd3790",
+    "directoriesIncludingRoot": 625,
+    "largestFile": 173491,
+    "maxPath": 186,
+    "filePathUnits": 282203
+  },
+  "corpusCost": {
+    "chunks": 29947,
+    "postings": 2031209,
+    "chars": 24097473,
+    "bytes": 20530560,
+    "terms": 20077
+  },
+  "rawEvidence": {
+    "file": "context-memory-raw.json.gz",
+    "bytes": 5619867,
+    "sha256": "8bb15ffba1286ffbcadb14869bf19ffb51c5c2bc3d4f1adcef362e65ceba3254"
+  },
+  "accounting": "Renderer RSS; browser PSS is root browser plus all Linux descendants, 25 ms nominal samples and 250 ms process refresh, including phase-end GC. Legacy seed-evidence/before-huge omit zygote descendants. Sum RSS double-counts shared pages. Watchdog stops are not proven OOM. Final trials use default Chrome heap; diagnostic heap flags are preserved per trial.",
+  "memoryEvents": "low 0\nhigh 2845\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\n",
+  "trials": [
+    {
+      "name": "seed-evidence",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 159.4,
+      "peakBrowserPssMiB": 441.7,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {}
+    },
+    {
+      "name": "before-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "Error: Memory watchdog stopped this trial before orb exhaustion",
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 621.8,
+      "peakBrowserPssMiB": 915.3,
+      "phaseCount": 2,
+      "failedPhases": ["app-index"],
+      "hashes": {}
+    },
+    {
+      "name": "unchanged-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "Error: Trial stopped: watchdog",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 572.1,
+      "peakBrowserPssMiB": 902.4,
+      "phaseCount": 2,
+      "failedPhases": ["app-index"],
+      "hashes": {
+        "app": "3ca3ff95136363f74b65755684514b1f9f76e4fd9cbd1d6b84f99a97e44470d9",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "verified-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 196.6,
+      "peakBrowserPssMiB": 483.5,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "delivery-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 197.9,
+      "peakBrowserPssMiB": 531.5,
+      "phaseCount": 2,
+      "failedPhases": [],
+      "hashes": {
+        "app": "0678900863d7ff28db693fc9f2c148a92f3dd0cfb8c57d12ebb4fe2c9bbfcea2",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "supported-real",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 381.6,
+      "peakBrowserPssMiB": 825.7,
+      "phaseCount": 105,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "cd15224a66eb766303588c1607e13b5f555edd4101162c2f9bc41a0eb9840e12"
+      }
+    },
+    {
+      "name": "supported-real-app",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 295.5,
+      "peakBrowserPssMiB": 635.1,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "cd15224a66eb766303588c1607e13b5f555edd4101162c2f9bc41a0eb9840e12"
+      }
+    },
+    {
+      "name": "delivery-real-app",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 295.3,
+      "peakBrowserPssMiB": 636.3,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "0678900863d7ff28db693fc9f2c148a92f3dd0cfb8c57d12ebb4fe2c9bbfcea2",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "supported-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 544.6,
+      "peakBrowserPssMiB": 874.3,
+      "phaseCount": 12,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "477dad9f5ef1dbda63ffa3e3e4a81078a26160f0bb50e4bb76ff677f4cd6955d"
+      }
+    },
+    {
+      "name": "verified-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 474.9,
+      "peakBrowserPssMiB": 792.8,
+      "phaseCount": 48,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "verified-prose",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 162.4,
+      "peakBrowserPssMiB": 484.3,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "verified-unicode",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 172.3,
+      "peakBrowserPssMiB": 493.4,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "verified-amplified",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 154.9,
+      "peakBrowserPssMiB": 467,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "audit-metadata",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 205.7,
+      "peakBrowserPssMiB": 613.8,
+      "phaseCount": 65,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "cd15224a66eb766303588c1607e13b5f555edd4101162c2f9bc41a0eb9840e12"
+      }
+    },
+    {
+      "name": "after2-real",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 354.7,
+      "peakBrowserPssMiB": 687.5,
+      "phaseCount": 103,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d7ed030ad4c0cfce9f1249c1586401c8c3cd5d15380bd9f83c52f369170a1ed7",
+        "core": "35c3a082f48a4d15a1c6321b09bdd561e632485ca9183c03c5effeab51fa7244"
+      }
+    },
+    {
+      "name": "detached-real",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 382.4,
+      "peakBrowserPssMiB": 789.9,
+      "phaseCount": 105,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d7ed030ad4c0cfce9f1249c1586401c8c3cd5d15380bd9f83c52f369170a1ed7",
+        "core": "288e448cdfccfb7b9a390f045e6a1b47e544d700fe577e89b84ce1250170327d"
+      }
+    },
+    {
+      "name": "pilot-postings-rejection",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1988 !== 3760\n",
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 273.2,
+      "peakBrowserPssMiB": 572.6,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d7ed030ad4c0cfce9f1249c1586401c8c3cd5d15380bd9f83c52f369170a1ed7",
+        "core": "c5cc54f7872152634aa82b1589b9416e11313dfc5a617df73dd75ec26ac5b0db"
+      }
+    },
+    {
+      "name": "combined-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "Error: Trial stopped: watchdog",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 558.7,
+      "peakBrowserPssMiB": 912.5,
+      "phaseCount": 3,
+      "failedPhases": ["postings-broad-query"],
+      "hashes": {
+        "app": "f4ecba53f13e6b44293f142b3b99d83285fa997ba6b17a4e7c0a67f44cec0880",
+        "core": "0ae0ba2e5558a32a67a8987952e36204d146d35ee6c87a89181fb7e7b45fa8e7"
+      }
+    },
+    {
+      "name": "dense-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "Error: Trial stopped: watchdog",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 579.1,
+      "peakBrowserPssMiB": 909.8,
+      "phaseCount": 3,
+      "failedPhases": ["postings-broad-query"],
+      "hashes": {
+        "app": "f4ecba53f13e6b44293f142b3b99d83285fa997ba6b17a4e7c0a67f44cec0880",
+        "core": "0ae0ba2e5558a32a67a8987952e36204d146d35ee6c87a89181fb7e7b45fa8e7"
+      }
+    },
+    {
+      "name": "archive-pre-final/worker-final-prose",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 164.4,
+      "peakBrowserPssMiB": 464.5,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "archive-pre-final/combined-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "Error: Trial stopped: watchdog",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 558.7,
+      "peakBrowserPssMiB": 912.5,
+      "phaseCount": 3,
+      "failedPhases": ["postings-broad-query"],
+      "hashes": {
+        "app": "f4ecba53f13e6b44293f142b3b99d83285fa997ba6b17a4e7c0a67f44cec0880",
+        "core": "0ae0ba2e5558a32a67a8987952e36204d146d35ee6c87a89181fb7e7b45fa8e7"
+      }
+    },
+    {
+      "name": "archive-pre-final/supported-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 544.6,
+      "peakBrowserPssMiB": 874.3,
+      "phaseCount": 12,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "477dad9f5ef1dbda63ffa3e3e4a81078a26160f0bb50e4bb76ff677f4cd6955d"
+      }
+    },
+    {
+      "name": "archive-pre-final/worker-final-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 198.1,
+      "peakBrowserPssMiB": 494.3,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-burst",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 343.2,
+      "peakBrowserPssMiB": 724.1,
+      "phaseCount": 9,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-combined-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 543.6,
+      "peakBrowserPssMiB": 853.5,
+      "phaseCount": 12,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/final-amplified",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 146.5,
+      "peakBrowserPssMiB": 464.9,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "f4ecba53f13e6b44293f142b3b99d83285fa997ba6b17a4e7c0a67f44cec0880",
+        "core": "b26e1a7386e329af26a3d448c30952c434d83e37edffe0faf924885b2a1364f1"
+      }
+    },
+    {
+      "name": "archive-pre-final/final-scans-exact",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 120.7,
+      "peakBrowserPssMiB": 434.8,
+      "phaseCount": 1,
+      "failedPhases": [],
+      "hashes": {
+        "app": "8714556546994a678b985c3eecd004bf689660fc0bf34bc1b25f3e07cc4b028a",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "e54649272a276e1de064e5a1525896b35e84283014725954ba18b17d09ea87c1"
+      }
+    },
+    {
+      "name": "archive-pre-final/verified-unicode",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 172.3,
+      "peakBrowserPssMiB": 493.4,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 486.8,
+      "peakBrowserPssMiB": 782.8,
+      "phaseCount": 48,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/final-reads-exact",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 138.4,
+      "peakBrowserPssMiB": 450.5,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "8714556546994a678b985c3eecd004bf689660fc0bf34bc1b25f3e07cc4b028a",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "e54649272a276e1de064e5a1525896b35e84283014725954ba18b17d09ea87c1"
+      }
+    },
+    {
+      "name": "archive-pre-final/before-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "Error: Memory watchdog stopped this trial before orb exhaustion",
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 621.8,
+      "peakBrowserPssMiB": 915.3,
+      "phaseCount": 2,
+      "failedPhases": ["app-index"],
+      "hashes": {}
+    },
+    {
+      "name": "archive-pre-final/work-final-burst",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 336,
+      "peakBrowserPssMiB": 770.7,
+      "phaseCount": 9,
+      "failedPhases": [],
+      "hashes": {
+        "app": "7afa6c0d9484bc53a06144aa9d407f75a46cb082f1d171a489b81413d7551deb",
+        "core": "ceb7cda1a4b125a99ea73ec70377dd33476245cbc2e5a660edaa88a31f7e4655",
+        "driver": "65f6be378c17eefde27d23a69ad1c530621dc78ba3098ad0eda2385ed5f70e47"
+      }
+    },
+    {
+      "name": "archive-pre-final/worker-final-real",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 369.5,
+      "peakBrowserPssMiB": 793.4,
+      "phaseCount": 105,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "archive-pre-final/pilot-postings-rejection",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1988 !== 3760\n",
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 273.2,
+      "peakBrowserPssMiB": 572.6,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d7ed030ad4c0cfce9f1249c1586401c8c3cd5d15380bd9f83c52f369170a1ed7",
+        "core": "c5cc54f7872152634aa82b1589b9416e11313dfc5a617df73dd75ec26ac5b0db"
+      }
+    },
+    {
+      "name": "archive-pre-final/verified-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 474.9,
+      "peakBrowserPssMiB": 792.8,
+      "phaseCount": 48,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-reads-exact",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 139.7,
+      "peakBrowserPssMiB": 453,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4fac6b61ea1be88f6bf31c287ede091accc4b67945902a1a335fcf632c451ca2",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/verified-amplified",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 154.9,
+      "peakBrowserPssMiB": 467,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "archive-pre-final/seed-evidence",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 159.4,
+      "peakBrowserPssMiB": 441.7,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {}
+    },
+    {
+      "name": "archive-pre-final/worker-combined-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 533.2,
+      "peakBrowserPssMiB": 856,
+      "phaseCount": 12,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-body-work",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 191.6,
+      "peakBrowserPssMiB": 510.4,
+      "phaseCount": 8,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/default-heap-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 546.5,
+      "peakBrowserPssMiB": 859,
+      "phaseCount": 12,
+      "failedPhases": [],
+      "hashes": {
+        "app": "0678900863d7ff28db693fc9f2c148a92f3dd0cfb8c57d12ebb4fe2c9bbfcea2",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "archive-pre-final/after-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 275.9,
+      "peakBrowserPssMiB": 812.3,
+      "phaseCount": 46,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d7ed030ad4c0cfce9f1249c1586401c8c3cd5d15380bd9f83c52f369170a1ed7",
+        "core": "35c3a082f48a4d15a1c6321b09bdd561e632485ca9183c03c5effeab51fa7244"
+      }
+    },
+    {
+      "name": "archive-pre-final/worker-endurance-burst",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "Error: Trial stopped: watchdog",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 381.9,
+      "peakBrowserPssMiB": 906.5,
+      "phaseCount": 5,
+      "failedPhases": ["burst-128-edits-without-forced-gc"],
+      "hashes": {
+        "app": "9413309dedce38d40f3bfe9d44c2ed6c8be3bb4dcc892dac46e920f4aa810173",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0cf46969f75f686239e344e26979493d9a05b554962464a6d9aa41a8cf5198df"
+      }
+    },
+    {
+      "name": "archive-pre-final/delivery-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 197.9,
+      "peakBrowserPssMiB": 531.5,
+      "phaseCount": 2,
+      "failedPhases": [],
+      "hashes": {
+        "app": "0678900863d7ff28db693fc9f2c148a92f3dd0cfb8c57d12ebb4fe2c9bbfcea2",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "archive-pre-final/worker-final-metadata",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 259.4,
+      "peakBrowserPssMiB": 757.5,
+      "phaseCount": 67,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "archive-pre-final/delivery-real-app",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 295.3,
+      "peakBrowserPssMiB": 636.3,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "0678900863d7ff28db693fc9f2c148a92f3dd0cfb8c57d12ebb4fe2c9bbfcea2",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "archive-pre-final/worker-final-real-app",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 281.1,
+      "peakBrowserPssMiB": 601.9,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "archive-pre-final/final-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 539.2,
+      "peakBrowserPssMiB": 849.2,
+      "phaseCount": 48,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d7ed030ad4c0cfce9f1249c1586401c8c3cd5d15380bd9f83c52f369170a1ed7",
+        "core": "9fe2b05c423711f3febc8e1e5b7ffa1dcf35a9db1467daa80c4e0d605d7222aa"
+      }
+    },
+    {
+      "name": "archive-pre-final/verified-prose",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 162.4,
+      "peakBrowserPssMiB": 484.3,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-scans-exact",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 196.2,
+      "peakBrowserPssMiB": 559.4,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4fac6b61ea1be88f6bf31c287ede091accc4b67945902a1a335fcf632c451ca2",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/supported-real",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 381.6,
+      "peakBrowserPssMiB": 825.7,
+      "phaseCount": 105,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "cd15224a66eb766303588c1607e13b5f555edd4101162c2f9bc41a0eb9840e12"
+      }
+    },
+    {
+      "name": "archive-pre-final/unchanged-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "Error: Trial stopped: watchdog",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 572.1,
+      "peakBrowserPssMiB": 902.4,
+      "phaseCount": 2,
+      "failedPhases": ["app-index"],
+      "hashes": {
+        "app": "3ca3ff95136363f74b65755684514b1f9f76e4fd9cbd1d6b84f99a97e44470d9",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "archive-pre-final/worker-final-amplified",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 145.8,
+      "peakBrowserPssMiB": 457.7,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "archive-pre-final/after2-real",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 354.7,
+      "peakBrowserPssMiB": 687.5,
+      "phaseCount": 103,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d7ed030ad4c0cfce9f1249c1586401c8c3cd5d15380bd9f83c52f369170a1ed7",
+        "core": "35c3a082f48a4d15a1c6321b09bdd561e632485ca9183c03c5effeab51fa7244"
+      }
+    },
+    {
+      "name": "archive-pre-final/worker-final-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 485.9,
+      "peakBrowserPssMiB": 789.6,
+      "phaseCount": 48,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-real-app",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 280,
+      "peakBrowserPssMiB": 601.9,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/work-final-real-app",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 275.2,
+      "peakBrowserPssMiB": 582.4,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d038caa6848084d8952d4b52faa204752ceac87c89d69f26be6616985f9b5bdb",
+        "core": "f9402d4dd76990d1323a5caf95300e54df2be84b10fdfe4ac503d4517c7a48c9",
+        "driver": "c06a970eea7c819be61095cc5866b2830d9e68c871341fa82556ed1a3c65035b"
+      }
+    },
+    {
+      "name": "archive-pre-final/after-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 194.2,
+      "peakBrowserPssMiB": 499.7,
+      "phaseCount": 2,
+      "failedPhases": [],
+      "hashes": {}
+    },
+    {
+      "name": "archive-pre-final/audit-metadata",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 205.7,
+      "peakBrowserPssMiB": 613.8,
+      "phaseCount": 65,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "cd15224a66eb766303588c1607e13b5f555edd4101162c2f9bc41a0eb9840e12"
+      }
+    },
+    {
+      "name": "archive-pre-final/worker-default-burst",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 349.5,
+      "peakBrowserPssMiB": 797.9,
+      "phaseCount": 7,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610"
+      }
+    },
+    {
+      "name": "archive-pre-final/verified-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 196.6,
+      "peakBrowserPssMiB": 483.5,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "archive-pre-final/work-final-body-work",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 188.7,
+      "peakBrowserPssMiB": 486,
+      "phaseCount": 8,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d038caa6848084d8952d4b52faa204752ceac87c89d69f26be6616985f9b5bdb",
+        "core": "ceb7cda1a4b125a99ea73ec70377dd33476245cbc2e5a660edaa88a31f7e4655",
+        "driver": "65f6be378c17eefde27d23a69ad1c530621dc78ba3098ad0eda2385ed5f70e47"
+      }
+    },
+    {
+      "name": "archive-pre-final/after-final-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 194.8,
+      "peakBrowserPssMiB": 506.4,
+      "phaseCount": 2,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d7ed030ad4c0cfce9f1249c1586401c8c3cd5d15380bd9f83c52f369170a1ed7",
+        "core": "1d08e1c5c546bc8872b19ff44fb378fad422d822fb0d971dce70d03685a78dbc"
+      }
+    },
+    {
+      "name": "archive-pre-final/supported-real-app",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 295.5,
+      "peakBrowserPssMiB": 635.1,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9c94ee4c4298c74a4b49b12c7a63d1062283906d8cd4a98959aefe735d194167",
+        "core": "cd15224a66eb766303588c1607e13b5f555edd4101162c2f9bc41a0eb9840e12"
+      }
+    },
+    {
+      "name": "archive-pre-final/diagnostic-burst-negative-query",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nundefined !== 32\n",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 321.3,
+      "peakBrowserPssMiB": 670.1,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "0678900863d7ff28db693fc9f2c148a92f3dd0cfb8c57d12ebb4fe2c9bbfcea2",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "archive-pre-final/worker-final-unicode",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 158.7,
+      "peakBrowserPssMiB": 459.3,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-app-churn",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 310.5,
+      "peakBrowserPssMiB": 746.8,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-prose",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 165.6,
+      "peakBrowserPssMiB": 468.8,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/detached-real",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 382.4,
+      "peakBrowserPssMiB": 789.9,
+      "phaseCount": 105,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d7ed030ad4c0cfce9f1249c1586401c8c3cd5d15380bd9f83c52f369170a1ed7",
+        "core": "288e448cdfccfb7b9a390f045e6a1b47e544d700fe577e89b84ce1250170327d"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 196.3,
+      "peakBrowserPssMiB": 467.6,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/dense-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "Error: Trial stopped: watchdog",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 579.1,
+      "peakBrowserPssMiB": 909.8,
+      "phaseCount": 3,
+      "failedPhases": ["postings-broad-query"],
+      "hashes": {
+        "app": "f4ecba53f13e6b44293f142b3b99d83285fa997ba6b17a4e7c0a67f44cec0880",
+        "core": "0ae0ba2e5558a32a67a8987952e36204d146d35ee6c87a89181fb7e7b45fa8e7"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-unicode",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 172.3,
+      "peakBrowserPssMiB": 485.5,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/after-real",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1988 !== 3760\n",
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 273.2,
+      "peakBrowserPssMiB": 572.6,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d7ed030ad4c0cfce9f1249c1586401c8c3cd5d15380bd9f83c52f369170a1ed7",
+        "core": "c5cc54f7872152634aa82b1589b9416e11313dfc5a617df73dd75ec26ac5b0db"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-tiny-reads",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 202,
+      "peakBrowserPssMiB": 580,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4fac6b61ea1be88f6bf31c287ede091accc4b67945902a1a335fcf632c451ca2",
+        "core": "f9402d4dd76990d1323a5caf95300e54df2be84b10fdfe4ac503d4517c7a48c9",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-real",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 364,
+      "peakBrowserPssMiB": 701.3,
+      "phaseCount": 57,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/stream-amplified",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "AssertionError [ERR_ASSERTION]: The \"string\" argument must be of type string. Received type undefined (undefined)",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 148.6,
+      "peakBrowserPssMiB": 474.5,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "f4ecba53f13e6b44293f142b3b99d83285fa997ba6b17a4e7c0a67f44cec0880",
+        "core": "40c5d663bb9b26de1a581adb0e4a8a9be0509810028077c7b305d523d416c879"
+      }
+    },
+    {
+      "name": "archive-pre-final/guarded-amplified",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 141.5,
+      "peakBrowserPssMiB": 453.3,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "archive-pre-final/final-tiny-reads",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 202,
+      "peakBrowserPssMiB": 573.7,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "8714556546994a678b985c3eecd004bf689660fc0bf34bc1b25f3e07cc4b028a",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "e54649272a276e1de064e5a1525896b35e84283014725954ba18b17d09ea87c1"
+      }
+    },
+    {
+      "name": "archive-pre-final/work-final-real",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 364.2,
+      "peakBrowserPssMiB": 702.8,
+      "phaseCount": 57,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d038caa6848084d8952d4b52faa204752ceac87c89d69f26be6616985f9b5bdb",
+        "core": "f9402d4dd76990d1323a5caf95300e54df2be84b10fdfe4ac503d4517c7a48c9",
+        "driver": "65f6be378c17eefde27d23a69ad1c530621dc78ba3098ad0eda2385ed5f70e47"
+      }
+    },
+    {
+      "name": "archive-pre-final/default-heap-burst",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "Error: Trial stopped: watchdog",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 398.5,
+      "peakBrowserPssMiB": 902.9,
+      "phaseCount": 4,
+      "failedPhases": ["burst-32-edits-without-forced-gc"],
+      "hashes": {
+        "app": "0678900863d7ff28db693fc9f2c148a92f3dd0cfb8c57d12ebb4fe2c9bbfcea2",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "worker-final-prose",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 164.4,
+      "peakBrowserPssMiB": 464.5,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "safe-real-app",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 290.3,
+      "peakBrowserPssMiB": 608.5,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "worker-final-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 198.1,
+      "peakBrowserPssMiB": 494.3,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "guarded-burst",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 343.2,
+      "peakBrowserPssMiB": 724.1,
+      "phaseCount": 9,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "safe-reads-exact",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 139.8,
+      "peakBrowserPssMiB": 454.3,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "final-app-churn",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 313,
+      "peakBrowserPssMiB": 751.9,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "8714556546994a678b985c3eecd004bf689660fc0bf34bc1b25f3e07cc4b028a",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "e54649272a276e1de064e5a1525896b35e84283014725954ba18b17d09ea87c1"
+      }
+    },
+    {
+      "name": "final-prose",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 163.3,
+      "peakBrowserPssMiB": 466.3,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "bc475e2f19945e65aa9eedff0d0ae392fba42c908f6aa7f344e19aa6bc22ab71",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "e54649272a276e1de064e5a1525896b35e84283014725954ba18b17d09ea87c1"
+      }
+    },
+    {
+      "name": "safe-tiny-reads",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 203.9,
+      "peakBrowserPssMiB": 576.4,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "final-huge",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 198.2,
+      "peakBrowserPssMiB": 476,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "bc475e2f19945e65aa9eedff0d0ae392fba42c908f6aa7f344e19aa6bc22ab71",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "3e0815bf61289ab9ce7722c0334025292f08ac9622799c9d93edd3f47017800a"
+      }
+    },
+    {
+      "name": "safe-joint-boundaries",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 550,
+      "peakBrowserPssMiB": 881.7,
+      "phaseCount": 11,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "f009feadcc42e4bad3c80adbb9b31b71ae8088caff9b720cbeb3df48d5c98eb0"
+      }
+    },
+    {
+      "name": "safe-boundaries",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 318.2,
+      "peakBrowserPssMiB": 617.4,
+      "phaseCount": 49,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "guarded-combined-boundaries",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 543.6,
+      "peakBrowserPssMiB": 853.5,
+      "phaseCount": 12,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "final-amplified",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 144.8,
+      "peakBrowserPssMiB": 454.3,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "bc475e2f19945e65aa9eedff0d0ae392fba42c908f6aa7f344e19aa6bc22ab71",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "3e0815bf61289ab9ce7722c0334025292f08ac9622799c9d93edd3f47017800a"
+      }
+    },
+    {
+      "name": "final-scans-exact",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 194.8,
+      "peakBrowserPssMiB": 560.2,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "8714556546994a678b985c3eecd004bf689660fc0bf34bc1b25f3e07cc4b028a",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "e54649272a276e1de064e5a1525896b35e84283014725954ba18b17d09ea87c1"
+      }
+    },
+    {
+      "name": "safe-amplified",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 155.2,
+      "peakBrowserPssMiB": 467.9,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "guarded-boundaries",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 486.8,
+      "peakBrowserPssMiB": 782.8,
+      "phaseCount": 48,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "final-reads-exact",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 138.4,
+      "peakBrowserPssMiB": 450.5,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "8714556546994a678b985c3eecd004bf689660fc0bf34bc1b25f3e07cc4b028a",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "e54649272a276e1de064e5a1525896b35e84283014725954ba18b17d09ea87c1"
+      }
+    },
+    {
+      "name": "work-final-burst",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 336,
+      "peakBrowserPssMiB": 770.7,
+      "phaseCount": 9,
+      "failedPhases": [],
+      "hashes": {
+        "app": "7afa6c0d9484bc53a06144aa9d407f75a46cb082f1d171a489b81413d7551deb",
+        "core": "ceb7cda1a4b125a99ea73ec70377dd33476245cbc2e5a660edaa88a31f7e4655",
+        "driver": "65f6be378c17eefde27d23a69ad1c530621dc78ba3098ad0eda2385ed5f70e47"
+      }
+    },
+    {
+      "name": "safe-six-query-boundaries",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 537.4,
+      "peakBrowserPssMiB": 858.8,
+      "phaseCount": 11,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "5ded52a01c4a8dec54104dec0d84568661708a37903ad0cdead5f74dea5a5c56"
+      }
+    },
+    {
+      "name": "worker-final-real",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 369.5,
+      "peakBrowserPssMiB": 793.4,
+      "phaseCount": 105,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "guarded-reads-exact",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 139.7,
+      "peakBrowserPssMiB": 453,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4fac6b61ea1be88f6bf31c287ede091accc4b67945902a1a335fcf632c451ca2",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "worker-combined-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 533.2,
+      "peakBrowserPssMiB": 856,
+      "phaseCount": 12,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "guarded-body-work",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 191.6,
+      "peakBrowserPssMiB": 510.4,
+      "phaseCount": 8,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "default-heap-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 546.5,
+      "peakBrowserPssMiB": 859,
+      "phaseCount": 12,
+      "failedPhases": [],
+      "hashes": {
+        "app": "0678900863d7ff28db693fc9f2c148a92f3dd0cfb8c57d12ebb4fe2c9bbfcea2",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "safe-unicode",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 162.2,
+      "peakBrowserPssMiB": 476.7,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "after-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 275.9,
+      "peakBrowserPssMiB": 812.3,
+      "phaseCount": 46,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d7ed030ad4c0cfce9f1249c1586401c8c3cd5d15380bd9f83c52f369170a1ed7",
+        "core": "35c3a082f48a4d15a1c6321b09bdd561e632485ca9183c03c5effeab51fa7244"
+      }
+    },
+    {
+      "name": "final-metadata",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 232.4,
+      "peakBrowserPssMiB": 619.8,
+      "phaseCount": 26,
+      "failedPhases": [],
+      "hashes": {
+        "app": "bc475e2f19945e65aa9eedff0d0ae392fba42c908f6aa7f344e19aa6bc22ab71",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "3e0815bf61289ab9ce7722c0334025292f08ac9622799c9d93edd3f47017800a"
+      }
+    },
+    {
+      "name": "final-joint-boundaries",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": false,
+      "reportedError": "Error: Trial stopped: watchdog",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 567.8,
+      "peakBrowserPssMiB": 900.6,
+      "phaseCount": 9,
+      "failedPhases": ["combined-search-refresh-until-work-limit-without-forced-gc"],
+      "hashes": {
+        "app": "bc475e2f19945e65aa9eedff0d0ae392fba42c908f6aa7f344e19aa6bc22ab71",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "535b55127cc7455ef787edb54692552163bee1acbcce2ae6c1f2b27d48127057"
+      }
+    },
+    {
+      "name": "worker-endurance-burst",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "Error: Trial stopped: watchdog",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 381.9,
+      "peakBrowserPssMiB": 906.5,
+      "phaseCount": 5,
+      "failedPhases": ["burst-128-edits-without-forced-gc"],
+      "hashes": {
+        "app": "9413309dedce38d40f3bfe9d44c2ed6c8be3bb4dcc892dac46e920f4aa810173",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0cf46969f75f686239e344e26979493d9a05b554962464a6d9aa41a8cf5198df"
+      }
+    },
+    {
+      "name": "worker-final-metadata",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 259.4,
+      "peakBrowserPssMiB": 757.5,
+      "phaseCount": 67,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "worker-final-real-app",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 281.1,
+      "peakBrowserPssMiB": 601.9,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "final-boundaries",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 483,
+      "peakBrowserPssMiB": 776,
+      "phaseCount": 48,
+      "failedPhases": [],
+      "hashes": {
+        "app": "bc475e2f19945e65aa9eedff0d0ae392fba42c908f6aa7f344e19aa6bc22ab71",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "e54649272a276e1de064e5a1525896b35e84283014725954ba18b17d09ea87c1"
+      }
+    },
+    {
+      "name": "guarded-scans-exact",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 196.2,
+      "peakBrowserPssMiB": 559.4,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4fac6b61ea1be88f6bf31c287ede091accc4b67945902a1a335fcf632c451ca2",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "safe-prose",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 167.1,
+      "peakBrowserPssMiB": 473.6,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "safe-huge",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 195.9,
+      "peakBrowserPssMiB": 478.2,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "worker-final-amplified",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 145.8,
+      "peakBrowserPssMiB": 457.7,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "safe-combined-boundaries",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 381.9,
+      "peakBrowserPssMiB": 705.1,
+      "phaseCount": 13,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "worker-final-boundaries",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 485.9,
+      "peakBrowserPssMiB": 789.6,
+      "phaseCount": 48,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "guarded-real-app",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 280,
+      "peakBrowserPssMiB": 601.9,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "work-final-real-app",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 275.2,
+      "peakBrowserPssMiB": 582.4,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d038caa6848084d8952d4b52faa204752ceac87c89d69f26be6616985f9b5bdb",
+        "core": "f9402d4dd76990d1323a5caf95300e54df2be84b10fdfe4ac503d4517c7a48c9",
+        "driver": "c06a970eea7c819be61095cc5866b2830d9e68c871341fa82556ed1a3c65035b"
+      }
+    },
+    {
+      "name": "final-burst",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 332.7,
+      "peakBrowserPssMiB": 713.3,
+      "phaseCount": 9,
+      "failedPhases": [],
+      "hashes": {
+        "app": "8714556546994a678b985c3eecd004bf689660fc0bf34bc1b25f3e07cc4b028a",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "e54649272a276e1de064e5a1525896b35e84283014725954ba18b17d09ea87c1"
+      }
+    },
+    {
+      "name": "after-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 194.2,
+      "peakBrowserPssMiB": 499.7,
+      "phaseCount": 2,
+      "failedPhases": [],
+      "hashes": {}
+    },
+    {
+      "name": "safe-scans-exact",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 195.4,
+      "peakBrowserPssMiB": 565.4,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "safe-metadata",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 233.8,
+      "peakBrowserPssMiB": 619.5,
+      "phaseCount": 26,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "worker-default-burst",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 349.5,
+      "peakBrowserPssMiB": 797.9,
+      "phaseCount": 7,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610"
+      }
+    },
+    {
+      "name": "work-final-body-work",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 188.7,
+      "peakBrowserPssMiB": 486,
+      "phaseCount": 8,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d038caa6848084d8952d4b52faa204752ceac87c89d69f26be6616985f9b5bdb",
+        "core": "ceb7cda1a4b125a99ea73ec70377dd33476245cbc2e5a660edaa88a31f7e4655",
+        "driver": "65f6be378c17eefde27d23a69ad1c530621dc78ba3098ad0eda2385ed5f70e47"
+      }
+    },
+    {
+      "name": "after-final-huge",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 194.8,
+      "peakBrowserPssMiB": 506.4,
+      "phaseCount": 2,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d7ed030ad4c0cfce9f1249c1586401c8c3cd5d15380bd9f83c52f369170a1ed7",
+        "core": "1d08e1c5c546bc8872b19ff44fb378fad422d822fb0d971dce70d03685a78dbc"
+      }
+    },
+    {
+      "name": "final-real-app",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 290.9,
+      "peakBrowserPssMiB": 616.2,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "bc475e2f19945e65aa9eedff0d0ae392fba42c908f6aa7f344e19aa6bc22ab71",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "e54649272a276e1de064e5a1525896b35e84283014725954ba18b17d09ea87c1"
+      }
+    },
+    {
+      "name": "final-recovery-app-churn",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 316.9,
+      "peakBrowserPssMiB": 759.8,
+      "phaseCount": 7,
+      "failedPhases": [],
+      "hashes": {
+        "app": "bc475e2f19945e65aa9eedff0d0ae392fba42c908f6aa7f344e19aa6bc22ab71",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "3e0815bf61289ab9ce7722c0334025292f08ac9622799c9d93edd3f47017800a"
+      }
+    },
+    {
+      "name": "final-body-work",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 187.5,
+      "peakBrowserPssMiB": 504,
+      "phaseCount": 8,
+      "failedPhases": [],
+      "hashes": {
+        "app": "bc475e2f19945e65aa9eedff0d0ae392fba42c908f6aa7f344e19aa6bc22ab71",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "e54649272a276e1de064e5a1525896b35e84283014725954ba18b17d09ea87c1"
+      }
+    },
+    {
+      "name": "final-ui-huge",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 198,
+      "peakBrowserPssMiB": 489.6,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "bc475e2f19945e65aa9eedff0d0ae392fba42c908f6aa7f344e19aa6bc22ab71",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "3e0815bf61289ab9ce7722c0334025292f08ac9622799c9d93edd3f47017800a"
+      }
+    },
+    {
+      "name": "diagnostic-burst-negative-query",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nundefined !== 32\n",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 321.3,
+      "peakBrowserPssMiB": 670.1,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "0678900863d7ff28db693fc9f2c148a92f3dd0cfb8c57d12ebb4fe2c9bbfcea2",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "worker-final-unicode",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 158.7,
+      "peakBrowserPssMiB": 459.3,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4623ce87a1c4237bd85590b97207eaae34ae66509aea1f29d9d9881e5c444512",
+        "core": "6fdd0c52de3c8677c0e372d628c6fca6f23ec3c90ea905c3cd9b1e1c3e7dc610",
+        "driver": "0bef320a2bdd27fb3bcf6cdd48497b6d8445f2f24798c65ec5b2d1fff375657c"
+      }
+    },
+    {
+      "name": "guarded-app-churn",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 310.5,
+      "peakBrowserPssMiB": 746.8,
+      "phaseCount": 5,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "safe-app-churn",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 314.5,
+      "peakBrowserPssMiB": 748.9,
+      "phaseCount": 7,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "safe-real",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 331.1,
+      "peakBrowserPssMiB": 704.8,
+      "phaseCount": 57,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "final-combined-boundaries",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 539.2,
+      "peakBrowserPssMiB": 855.6,
+      "phaseCount": 12,
+      "failedPhases": [],
+      "hashes": {
+        "app": "bc475e2f19945e65aa9eedff0d0ae392fba42c908f6aa7f344e19aa6bc22ab71",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "3e0815bf61289ab9ce7722c0334025292f08ac9622799c9d93edd3f47017800a"
+      }
+    },
+    {
+      "name": "guarded-prose",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 165.6,
+      "peakBrowserPssMiB": 468.8,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "guarded-huge",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 196.3,
+      "peakBrowserPssMiB": 467.6,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "safe-burst",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 349.4,
+      "peakBrowserPssMiB": 727.3,
+      "phaseCount": 9,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "guarded-unicode",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 172.3,
+      "peakBrowserPssMiB": 485.5,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "final-unicode",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 172.7,
+      "peakBrowserPssMiB": 481.5,
+      "phaseCount": 44,
+      "failedPhases": [],
+      "hashes": {
+        "app": "bc475e2f19945e65aa9eedff0d0ae392fba42c908f6aa7f344e19aa6bc22ab71",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "3e0815bf61289ab9ce7722c0334025292f08ac9622799c9d93edd3f47017800a"
+      }
+    },
+    {
+      "name": "after-real",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1988 !== 3760\n",
+      "ramBytes": 2079354880,
+      "peakRendererMiB": 273.2,
+      "peakBrowserPssMiB": 572.6,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d7ed030ad4c0cfce9f1249c1586401c8c3cd5d15380bd9f83c52f369170a1ed7",
+        "core": "c5cc54f7872152634aa82b1589b9416e11313dfc5a617df73dd75ec26ac5b0db"
+      }
+    },
+    {
+      "name": "guarded-tiny-reads",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 202,
+      "peakBrowserPssMiB": 580,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "4fac6b61ea1be88f6bf31c287ede091accc4b67945902a1a335fcf632c451ca2",
+        "core": "f9402d4dd76990d1323a5caf95300e54df2be84b10fdfe4ac503d4517c7a48c9",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "guarded-real",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 364,
+      "peakBrowserPssMiB": 701.3,
+      "phaseCount": 57,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "safe-body-work",
+      "classification": "final",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 188.5,
+      "peakBrowserPssMiB": 494.3,
+      "phaseCount": 8,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "032fe6d293df8a68f5636646fc7cb45419b7111a70925f47227a63b4ea00a3f2",
+        "driver": "bb1d0cb145587057e01533f8c9fe5aa61b3986ba796f9530723d88fbf2572751"
+      }
+    },
+    {
+      "name": "stream-amplified",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "AssertionError [ERR_ASSERTION]: The \"string\" argument must be of type string. Received type undefined (undefined)",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "peakRendererMiB": 148.6,
+      "peakBrowserPssMiB": 474.5,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "f4ecba53f13e6b44293f142b3b99d83285fa997ba6b17a4e7c0a67f44cec0880",
+        "core": "40c5d663bb9b26de1a581adb0e4a8a9be0509810028077c7b305d523d416c879"
+      }
+    },
+    {
+      "name": "guarded-amplified",
+      "classification": "guarded-before-generation-fix",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 141.5,
+      "peakBrowserPssMiB": 453.3,
+      "phaseCount": 3,
+      "failedPhases": [],
+      "hashes": {
+        "app": "6852a65ecf516c05ee7207ad884bb4e13c5f554e63ff9b5daf35790838700679",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "827746c16c0ec637d259d9b1a21654e9837f7917c1526269ee574bf4c50fa413"
+      }
+    },
+    {
+      "name": "final-real",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 361.8,
+      "peakBrowserPssMiB": 737.6,
+      "phaseCount": 57,
+      "failedPhases": [],
+      "hashes": {
+        "app": "8714556546994a678b985c3eecd004bf689660fc0bf34bc1b25f3e07cc4b028a",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "e54649272a276e1de064e5a1525896b35e84283014725954ba18b17d09ea87c1"
+      }
+    },
+    {
+      "name": "final-tiny-reads",
+      "classification": "before-16-word-query-guard",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 202,
+      "peakBrowserPssMiB": 573.7,
+      "phaseCount": 4,
+      "failedPhases": [],
+      "hashes": {
+        "app": "8714556546994a678b985c3eecd004bf689660fc0bf34bc1b25f3e07cc4b028a",
+        "core": "526719f6fec768b1d9caea6049186ca432de84726030d866226bf567b36213bd",
+        "driver": "e54649272a276e1de064e5a1525896b35e84283014725954ba18b17d09ea87c1"
+      }
+    },
+    {
+      "name": "work-final-real",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 364.2,
+      "peakBrowserPssMiB": 702.8,
+      "phaseCount": 57,
+      "failedPhases": [],
+      "hashes": {
+        "app": "d038caa6848084d8952d4b52faa204752ceac87c89d69f26be6616985f9b5bdb",
+        "core": "f9402d4dd76990d1323a5caf95300e54df2be84b10fdfe4ac503d4517c7a48c9",
+        "driver": "65f6be378c17eefde27d23a69ad1c530621dc78ba3098ad0eda2385ed5f70e47"
+      }
+    },
+    {
+      "name": "default-heap-burst",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": false,
+      "reportedError": "Error: Trial stopped: watchdog",
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 398.5,
+      "peakBrowserPssMiB": 902.9,
+      "phaseCount": 4,
+      "failedPhases": ["burst-32-edits-without-forced-gc"],
+      "hashes": {
+        "app": "0678900863d7ff28db693fc9f2c148a92f3dd0cfb8c57d12ebb4fe2c9bbfcea2",
+        "core": "44b6d6b4c84d653dbc0494ff794b5c6d930519b7abe3cd5e514c7998ffa19916"
+      }
+    },
+    {
+      "name": "diagnostic-pre-readiness-joint",
+      "classification": "historical-diagnostic-or-pilot",
+      "completedWithoutHarnessError": true,
+      "reportedError": null,
+      "ramBytes": 2079354880,
+      "workloadLimit": "1610612736",
+      "jsHeapLimit": 1043070976,
+      "peakRendererMiB": 523.4,
+      "peakBrowserPssMiB": 845.4,
+      "phaseCount": 11,
+      "failedPhases": [],
+      "hashes": {
+        "app": "9fe26de2a7953e281e294d92e257c225014d3992665728711fa131cd467c68d3",
+        "core": "91c2dd4a01325d000e8667461e2d97fd4145bc44401dcfe72fe73601f65b4f26",
+        "driver": "4c4b4159226997a40b981906707d7baaad17f38b79da32810eaa0e52a31b462e"
+      }
+    }
+  ]
+}
