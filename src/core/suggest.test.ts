@@ -132,6 +132,46 @@ describe("suggest", () => {
     expect((await suggest({ document, selection }, { model })).sources).toEqual([]);
   });
 
+  test("reads later ranges of a fully indexed file without pretending the first range is complete", async () => {
+    const file = new File([`${"x".repeat(8000)}later canary`], "long.md");
+    Object.defineProperty(file, "webkitRelativePath", { value: "notes/long.md" });
+    const context = await ContextIndex.open(snapshotSource([file]));
+    const { model, prompts } = scriptedModel([
+      [
+        {
+          type: "tool-call",
+          toolCallId: "1",
+          toolName: "read_context_file",
+          input: '{"path":"long.md"}',
+        },
+      ],
+      [
+        {
+          type: "tool-call",
+          toolCallId: "2",
+          toolName: "read_context_file",
+          input: '{"path":"long.md","offset":8000}',
+        },
+      ],
+      [
+        {
+          type: "tool-call",
+          toolCallId: "3",
+          toolName: "read_context_file",
+          input: '{"path":"missing.md","offset":8000}',
+        },
+      ],
+      answer(["a", "b", "c"]),
+    ]);
+    await suggest({ document, selection }, { model, context });
+    expect(prompts[1]).toContain("next offset=8000");
+    expect(prompts[1]).not.toContain("later canary");
+    expect(prompts[2]).toContain("later canary");
+    expect(prompts[2]).toContain("end of file");
+    expect(prompts[3]).toContain("Error: missing.md is not in the context folder");
+    expect((await context.search("canary"))[0]?.text).toContain("later canary");
+  });
+
   test("rejects a selection outside the document", async () => {
     const { model, prompts } = scriptedModel([]);
     await rejection(suggest({ document, selection: { from: 5, to: 500 } }, { model }));

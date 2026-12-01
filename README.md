@@ -17,7 +17,7 @@ your notes, and keep your words off everyone's server but the model's.
 
 ![Redraft rewriting a sentence with three suggestions, steered by a prompt and a folder of notes](docs/screenshot.png)
 
-<img src="docs/screenshot-mobile.png" alt="Redraft on a phone, suggestions under the document" width="300">
+<img src="docs/screenshot-mobile.png" alt="Redraft in a narrow viewport, suggestions under the document" width="300">
 
 </div>
 
@@ -30,8 +30,9 @@ your notes, and keep your words off everyone's server but the model's.
   <kbd>Esc</kbd> restores the original. Every shortcut also has a button, so it all works by touch.
 - **Steer every suggestion.** Type "punchier", "for a board audience", or "follow the style
   guide" in the box at the bottom.
-- **Ground it in your notes.** Pick a folder of markdown. The model searches it with tools
-  only when your prompt calls for it, and shows which files it consulted.
+- **Ground it in your notes.** Fully index eligible text files in a local folder, within
+  explicit memory-safety budgets. The model retrieves bounded sections only when needed
+  and shows which files it consulted. Rejected folders are never used as partial context.
 - **Bring your own model.** OpenRouter, OpenAI, or any OpenAI-compatible endpoint. Models are
   discovered from the endpoint; keys are stored per endpoint in your browser.
 - **Client-side only.** Your document, notes, and key go straight from your browser to the
@@ -51,7 +52,17 @@ your notes, and keep your words off everyone's server but the model's.
 3. Paste or open a markdown document, select some text, and press <kbd>Ctrl</kbd>+<kbd>Space</kbd>
    (or tap **Suggest**).
 
-Optional: click **Context folder** to let the model search your notes.
+Optional: open **Limits: 24 MiB + session** beside **Context folder**, then pick your notes.
+Eligible files: `.md`, `.mdx`, `.markdown`, `.txt`, `.rst`, `.org`, `.adoc`.
+The app admits at most **24 MiB total, 1,000,000 bytes per file, and 6,000 scanned entries**;
+`.git`, `node_modules`, and other file types are excluded and counted. Dense content can
+hit a structural index budget before the byte limit. A folder limit or read failure rejects the
+whole index with a reason and remediation, rather than quietly omitting eligible files.
+Each page also has **100,000 filesystem credits and 128 MiB cumulative file reads**, shared
+across folders, refreshes, searches and tools. Exhaustion requires reloading and reselecting;
+forgetting does not reset it. These conservative budgets limit browser-native growth as
+well as the index. They are not a universal RAM/OOM guarantee on low-memory devices.
+See [all limits, measurements, and reproduction](docs/context-memory.md).
 
 ## Privacy and verification
 
@@ -80,11 +91,17 @@ Ctrl+Space ─▶ sync context index ─▶ model loop with tools ─▶ exactly
 
 - The first prompt holds only the selection and your steering. The model calls tools when it
   needs more, so short requests stay short.
-- The context folder is indexed in memory with MiniSearch (BM25+). The index stores terms,
-  not file bodies: snippets are read from your files. Each request resyncs
-  changed, added, and deleted files first.
-- Chromium reads the folder live through the File System Access API. Other browsers upload
-  a snapshot.
+- The context folder is indexed in memory with MiniSearch (BM25+), one file at a time.
+  The index stores terms and offsets, not complete file bodies. Each request resyncs
+  changed, added, and deleted files, reclaiming old postings before replacements.
+- Complete indexing is not complete model reading: searches accept up to 16 distinct words
+  (excess words produce an error) and return up to six 1,500-character sections; file reads
+  return 8,000-character ranges with explicit continuation offsets.
+  The model gets six steps, and its provider's context window and rate limits still apply.
+- Chromium reads folders live with permission through the File System Access API. Other
+  browsers select a local snapshot that must be picked again after edits; neither uploads
+  the folder to Redraft. Reloading forgets the index. Arbitrarily large or larger-than-RAM
+  indexes are not supported; low-memory devices may need smaller folders still.
 - Any OpenAI-compatible endpoint that supports `response_format: json_schema` works.
 
 ## Development

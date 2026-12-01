@@ -2,8 +2,8 @@ import { afterEach, describe, expect, mock, test } from "bun:test";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 
-import type { ContextIndex } from "@core/context";
-import type { DirectoryEntry } from "@core/files";
+import { ContextIndex } from "@core/context";
+import { ContextWorkBudget, directorySource, type DirectoryEntry } from "@core/files";
 import { createLlm } from "@core/llm";
 
 import { json, stubFetch } from "../test/fetch";
@@ -87,11 +87,31 @@ describe("ContextPicker", () => {
     delete window.showDirectoryPicker;
   });
 
+  test("announces limits before selection and rejects oversized files without a success count", async () => {
+    render(<ControlledContextPicker />);
+    expect(screen.getByText(/Limits: 24 MiB/)).toBeTruthy();
+    expect(screen.getByRole("note").textContent).toContain("before Redraft can check it");
+    expect(screen.getByText(/100,000 filesystem credits/)).toBeTruthy();
+    expect(screen.getByText(/128 MiB cumulative file reads/)).toBeTruthy();
+    expect(screen.getByText(/Search accepts at most 16 distinct query words/)).toBeTruthy();
+    const input = screen.getByLabelText<HTMLInputElement>("Context folder files");
+    Object.defineProperty(input, "files", {
+      value: [notesFile("notes/large.md", "x".repeat(1_000_001))],
+    });
+    fireEvent.change(input);
+    await waitFor(() =>
+      expect(screen.getByRole("alert").textContent).toContain("1 file(s) exceed 1,000,000"),
+    );
+    expect(screen.getByRole("alert").textContent).toContain("No partial index is used");
+    expect(screen.queryByRole("button", { name: "Forget context folder" })).toBeNull();
+    expect(screen.queryByText(/Complete:/)).toBeNull();
+  });
+
   test("indexes the folder the browser picker returns", async () => {
     const file = {
       kind: "file" as const,
       name: "a.md",
-      getFile: async () => new File(["# A\n\nalpha"], "a.md"),
+      getFile: async () => new File(["# A\n\nalpha"], "a.md", { lastModified: 1 }),
     };
     const handle: DirectoryEntry = {
       kind: "directory",
@@ -107,7 +127,9 @@ describe("ContextPicker", () => {
     expect(screen.getByRole("button", { name: "Context folder: notes" })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Forget context folder" }));
-    expect(screen.getByRole("button", { name: "Context folder" })).toBeTruthy();
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Context folder" })).toBeTruthy(),
+    );
   });
 
   test("stays quiet when the user cancels the picker", async () => {
@@ -131,6 +153,48 @@ describe("ContextPicker", () => {
     fireEvent.change(input);
     await waitFor(() => expect(screen.getByText("1 files · 1 sections")).toBeTruthy());
     expect(screen.getByRole("button", { name: "Context folder: vault" })).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toContain("1 unsupported files");
+  });
+
+  test("announces failed resync instead of retaining a complete label, then permits recovery", async () => {
+    let file = new File(["narwhal"], "a.md", { lastModified: 1 });
+    const source = directorySource(
+      {
+        kind: "directory",
+        name: "notes",
+        values: async function* () {
+          yield { kind: "file", name: "a.md", getFile: async () => file };
+        },
+      },
+      new ContextWorkBudget(),
+    );
+    const index = await ContextIndex.open(source);
+    const props = { value: index, onChange: () => {} };
+    const { rerender } = render(<ContextPicker {...props} />);
+    expect(screen.getByRole("status").textContent).toContain("Complete:");
+    file = new File(["x".repeat(1_000_001)], "a.md", { lastModified: 2 });
+    expect(await index.sync().catch((error: Error) => error.message)).toMatch(/1 file.*1,000,000/);
+    rerender(<ContextPicker {...props} />);
+    expect(screen.getByRole("alert").textContent).toContain("No partial index is used");
+    expect(screen.queryByText(/Complete:/)).toBeNull();
+    file = new File(["wombat"], "a.md", { lastModified: 3 });
+    await index.sync();
+    rerender(<ContextPicker {...props} />);
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByRole("status").textContent).toContain("Complete:");
+    file = new File(["wombat".padEnd(524288, " ")], "a.md", { lastModified: 4 });
+    await index.sync();
+    for (let i = 0; i < 256; i++) {
+      // oxlint-disable-next-line no-await-in-loop
+      const result = await index.read("a.md").catch(String);
+      if (result.includes("read-byte budget exhausted")) break;
+    }
+    rerender(<ContextPicker {...props} />);
+    expect(screen.getByRole("alert").textContent).toContain("Reload this page");
+    expect(screen.getByRole("alert").textContent).toContain(
+      "Forgetting or reselecting does not reset",
+    );
+    expect(screen.queryByText(/Complete:/)).toBeNull();
   });
 });
 
