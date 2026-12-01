@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: ["**"]
   pull_request:
     branches: [main]
 
@@ -24,7 +24,10 @@ jobs:
 
       # Every step runs in the devshell: treefmt and the nix formatters live there.
       - name: Install dependencies
-        run: nix develop --command bun install --frozen-lockfile
+        run: nix develop --no-write-lock-file --command bun install --frozen-lockfile --ignore-scripts
+
+      - name: Audit dependencies
+        run: nix develop --no-write-lock-file --command bun audit --audit-level high
 
       - name: Check
         run: nix develop --command bun run check
@@ -36,10 +39,19 @@ jobs:
         run: nix flake check
 
       - name: Build single-file HTML
-        run: nix develop --command bun run build:html
+        run: nix develop --no-write-lock-file --command bun run build:html
+
+      - name: Reproduce from clean source and dependency installs
+        run: bash scripts/reproduce.sh "$GITHUB_SHA" dist/redraft.html
 
       - name: End-to-end test the built HTML
         run: nix develop --command bunx --bun playwright test
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: redraft
+          path: dist/redraft.html
+          if-no-files-found: error
 
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
