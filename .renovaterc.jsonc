@@ -31,6 +31,14 @@
       "automerge": true,
     },
     {
+      // NOTE: nix-templates pins the shared nixpkgs; take its daily bumps at once.
+      "matchManagers": ["nix"],
+      "matchPackageNames": ["https://github.com/meatcar/nix-templates"],
+      "schedule": ["* * * * *"],
+      "minimumReleaseAge": null,
+      "automerge": true,
+    },
+    {
       // NOTE: versions must match nixpkgs.
       "matchDatasources": ["npm"],
       "matchPackageNames": ["@playwright/**", "bun", "@types/bun"],
