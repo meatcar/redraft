@@ -34,7 +34,7 @@ the independent-rebuild publication gate.
 
 ### Inputs and isolation
 
-- `flake.lock` pins nixpkgs and the Bun toolchain (currently Bun 1.3.13). Nix refuses to update
+- `flake.lock` pins nixpkgs and the Bun toolchain (currently Bun 1.4.4). Nix refuses to update
   the flake lock during reproduction. `bun.lock` pins resolved packages and integrity hashes;
   installs use `--frozen-lockfile --ignore-scripts` and fresh, separate caches.
 - Each build starts from `git archive` in a different absolute path, without the working
