@@ -3,7 +3,12 @@
     "basic": {
       "inputs": {
         "flake-parts": "flake-parts_2",
+        "nix-templates": [
+          "nix-templates"
+        ],
         "nixpkgs": [
+          "nix-templates",
+          "basic",
           "nix-templates",
           "nixpkgs"
         ]
@@ -143,11 +148,18 @@
           "flake-parts"
         ],
         "flake-root": "flake-root_2",
+        "nix-templates": [
+          "nix-templates"
+        ],
         "nixpkgs": [
+          "nix-templates",
+          "modules",
           "nix-templates",
           "nixpkgs"
         ],
         "nixpkgs-unstable": [
+          "nix-templates",
+          "modules",
           "nix-templates",
           "nixpkgs-unstable"
         ],
@@ -173,15 +185,16 @@
         "nixpkgs-unstable": "nixpkgs-unstable"
       },
       "locked": {
-        "lastModified": 1796344488,
-        "narHash": "sha256-zcFDdaymFmUUrKQlm2FQr2zZN9cn83K1VSen9SsoS/U=",
+        "lastModified": 1796354504,
+        "narHash": "sha256-m3/Dzfyhu1OcqHJ+rg9fnF338DG012Froco0UFaTYyE=",
         "owner": "meatcar",
         "repo": "nix-templates",
-        "rev": "47e5c66b76aab2ef85810766d49dd06b88447ef8",
+        "rev": "e4321b4da4c5de4e95344982acc9e03c57df7683",
         "type": "github"
       },
       "original": {
         "owner": "meatcar",
+        "ref": "release-26.11",
         "repo": "nix-templates",
         "type": "github"
       }
