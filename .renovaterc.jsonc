@@ -4,6 +4,9 @@
   "lockFileMaintenance": {
     // NOTE: only lock maintenance moves branch inputs such as nix-templates; run after its 08:00-11:59 UTC bump.
     "schedule": ["* 12-15 * * *"],
+    // NOTE: one PR per manager, so a bun.lock failure cannot hold back nixpkgs.
+    "additionalBranchPrefix": "{{manager}}-",
+    "commitMessageSuffix": "({{manager}})",
   },
   "packageRules": [
     {
