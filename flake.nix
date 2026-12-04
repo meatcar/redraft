@@ -6,7 +6,7 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     nix-templates.url = "github:meatcar/nix-templates";
     nixpkgs.follows = "nix-templates/nixpkgs";
-    nixpkgs-unstable.follows = "nix-templates/modules/nixpkgs-unstable";
+    nixpkgs-unstable.follows = "nix-templates/nixpkgs-unstable";
     flake-root.url = "github:srid/flake-root"; # needed by treefmt-nix
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
