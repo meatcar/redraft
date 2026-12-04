@@ -147,7 +147,10 @@
           "nix-templates",
           "nixpkgs"
         ],
-        "nixpkgs-unstable": "nixpkgs-unstable",
+        "nixpkgs-unstable": [
+          "nix-templates",
+          "nixpkgs-unstable"
+        ],
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
@@ -166,14 +169,15 @@
       "inputs": {
         "basic": "basic",
         "modules": "modules",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "nixpkgs-unstable": "nixpkgs-unstable"
       },
       "locked": {
-        "lastModified": 1796340298,
-        "narHash": "sha256-Z3eFqEJk+7n095DU0ntU6+ScWTTBZ1UaoWjTLD9MAnA=",
+        "lastModified": 1796344488,
+        "narHash": "sha256-zcFDdaymFmUUrKQlm2FQr2zZN9cn83K1VSen9SsoS/U=",
         "owner": "meatcar",
         "repo": "nix-templates",
-        "rev": "a593f5f4819de67bdb05fc11ff96fa2c117980a7",
+        "rev": "47e5c66b76aab2ef85810766d49dd06b88447ef8",
         "type": "github"
       },
       "original": {
@@ -255,7 +259,6 @@
         ],
         "nixpkgs-unstable": [
           "nix-templates",
-          "modules",
           "nixpkgs-unstable"
         ],
         "treefmt-nix": "treefmt-nix_3"
