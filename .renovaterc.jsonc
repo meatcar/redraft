@@ -1,6 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["github>meatcar/renovate-config"],
+  "lockFileMaintenance": {
+    // NOTE: only lock maintenance moves branch inputs such as nix-templates; run after its 08:00-11:59 UTC bump.
+    "schedule": ["* 12-15 * * *"],
+  },
   "packageRules": [
     {
       "matchManagers": ["github-actions"],
@@ -28,14 +32,6 @@
     },
     {
       "matchUpdateTypes": ["digest", "pinDigest", "lockFileMaintenance"],
-      "automerge": true,
-    },
-    {
-      // NOTE: nix-templates pins the shared nixpkgs; take its daily bumps at once.
-      "matchManagers": ["nix"],
-      "matchPackageNames": ["https://github.com/meatcar/nix-templates"],
-      "schedule": ["* * * * *"],
-      "minimumReleaseAge": null,
       "automerge": true,
     },
     {
