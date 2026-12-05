@@ -122,11 +122,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1796355558,
-        "narHash": "sha256-1mqE+EkJPeBEqWQvsa5EAIYUgl4jRn6B4fP1VXMgJyM=",
+        "lastModified": 1796460878,
+        "narHash": "sha256-GqzzlemCWwbQTV267N1YRQ1fcX6AQoaYtxcqh1y63mM=",
         "owner": "meatcar",
         "repo": "nix-templates",
-        "rev": "ad0aafacdbe0cbac864aa5d00b9afc80b34d4851",
+        "rev": "e772669492b07c7ccbd41504437ec8d5732e2743",
         "type": "github"
       },
       "original": {
@@ -138,11 +138,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796208495,
-        "narHash": "sha256-G8xrdE/SekvMGFcFUBT6yRhWtfuewfq9tCb70HiSy3k=",
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "ddb397fda8b255035d717e1d2b9170f57a8edfc7",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
