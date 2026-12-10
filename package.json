@@ -54,7 +54,7 @@
     "fts5-sql-bundle": "^1.0.2",
     "fuse.js": "^7.5.0",
     "lunr": "^2.3.9",
-    "oxfmt": "^0.73.0",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.63.0",
     "oxlint-tsgolint": "^7.0.2004",
     "postcss": "^8.5.30",
