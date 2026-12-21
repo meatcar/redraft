@@ -122,11 +122,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1797572970,
-        "narHash": "sha256-JIWfzcs0P+xSGg11CW9g0HNS4QYw7QZ3p+nAEgFSURI=",
+        "lastModified": 1797816436,
+        "narHash": "sha256-hv2Xm7V15xiQmX0S36buymitbOnf/jIr7kCQ4fbbT7s=",
         "owner": "meatcar",
         "repo": "nix-templates",
-        "rev": "24fa5d088279633ee2a850a94ffce0a2434cce50",
+        "rev": "05030f5ad53ed00970148f4e1d5b9f3cf3a76020",
         "type": "github"
       },
       "original": {
